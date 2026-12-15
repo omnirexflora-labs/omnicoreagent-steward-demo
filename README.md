@@ -5,6 +5,14 @@ A cloneable, zero-fluff reference application proving what **[OmniCoreAgent](htt
 > **No mock payments. No fake crashes. No LLM-judge.**
 > An independent rogue attacker script exploits the live localhost service (**`200 OK — COMPROMISED`**) before containment, and re-probes the exact same endpoints (**`403 / 401 — BLOCKED`**) after the Steward recovers from `SIGKILL`.
 
+<p align="center">
+  <img src="./assets/steward-demo.gif" alt="Live 5-Act Autonomous Breach Containment Steward terminal walkthrough on gpt-6.1-terra: live Redis Streams DLQ, rogue exploit 200 OK, poisoned MCP firewall, Monty Code Mode, pre-action ASK override, real OS SIGKILL (-9) exactly-once key rotation, and live re-probe 403/401 BLOCKED." width="900"/>
+</p>
+
+<p align="center">
+  <sub>Recorded live on <code>gpt-6.1-terra</code> with <code>--autopilot --redis</code> (total run cost: <strong>$0.0307</strong>). High-resolution MP4: <a href="./assets/steward-demo.mp4"><code>assets/steward-demo.mp4</code></a>.</sub>
+</p>
+
 ---
 
 ## What Happens in the 5 Acts
