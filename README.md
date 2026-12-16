@@ -10,7 +10,7 @@ A cloneable, zero-fluff reference application proving what **[OmniCoreAgent](htt
 </p>
 
 <p align="center">
-  <sub>Full 1080p @ 30fps launch video with stereo sound design: <a href="./assets/steward-demo.mp4"><code>assets/steward-demo.mp4</code></a> · Live run cost on <code>gpt-6.1-terra</code>: <strong>$0.0307</strong>.</sub>
+  <sub>Recorded on <code>gpt-6.1-terra</code> with <code>--autopilot --redis</code> · Total live run cost: <strong>$0.0307</strong>.</sub>
 </p>
 
 ---
