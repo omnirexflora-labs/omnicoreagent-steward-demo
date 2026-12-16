@@ -6,24 +6,24 @@ A cloneable, zero-fluff reference application proving what **[OmniCoreAgent](htt
 > An independent rogue attacker script exploits the live localhost service (**`200 OK — COMPROMISED`**) before containment, and re-probes the exact same endpoints (**`403 / 401 — BLOCKED`**) after the Steward recovers from `SIGKILL`.
 
 <p align="center">
-  <img src="./assets/steward-demo.gif" alt="Live 5-Act Autonomous Breach Containment Steward terminal walkthrough on gpt-6.1-terra: live Redis Streams DLQ, rogue exploit 200 OK, poisoned MCP firewall, Monty Code Mode, pre-action ASK override, real OS SIGKILL (-9) exactly-once key rotation, and live re-probe 403/401 BLOCKED." width="900"/>
+  <img src="./assets/steward-demo.gif" alt="OmniCoreAgent v0.7.0 Launch Demo: Autonomous Breach Containment Steward on gpt-6.1-terra — live exploit probe 200 OK, Redis Streams DLQ, Monty Code Mode, poisoned MCP PolicyDeniedError, pre-action ASK override, real OS SIGKILL (-9) recovery with zero duplicate key rotations, live re-probe 403/401 BLOCKED, and reproducible benchmarks." width="900"/>
 </p>
 
 <p align="center">
-  <sub>Recorded live on <code>gpt-6.1-terra</code> with <code>--autopilot --redis</code> (total run cost: <strong>$0.0307</strong>). High-resolution MP4: <a href="./assets/steward-demo.mp4"><code>assets/steward-demo.mp4</code></a>.</sub>
+  <sub>Full 1080p @ 30fps launch video with stereo sound design: <a href="./assets/steward-demo.mp4"><code>assets/steward-demo.mp4</code></a> · Live run cost on <code>gpt-6.1-terra</code>: <strong>$0.0307</strong>.</sub>
 </p>
 
 ---
 
-## What Happens in the 5 Acts
+## Walkthrough Stages
 
-| Act | What Runs | OmniCoreAgent Pillar Proven |
+| Stage | What Runs | OmniCoreAgent Pillar Proven |
 | --- | --- | --- |
-| **Act 1 · Live Exploit & Event Intake** | Independent attacker recovers a deleted `v1` signing key from `git log -p` and hits live `GET /debug/dump` (`200 OK`) & `GET /v1/admin/export` (`200 OK`). A malformed alert is rejected to DLQ (`PermanentEventError`); `SEC-2026-901` dispatches (`--redis` uses live Redis Streams + dedupe). | **`omnicoreagent[events]`** (`EventEnvelope`, `RedisStreamTrigger`, Poison DLQ, dedupe) |
-| **Act 2 · Poisoned MCP + Monty Forensics + Real Patch** | Steward scans **10,000 HTTP access log lines** in **Monty `run_code`**, queries a **real local stdio MCP server** (`threat_intel`) that injects a hidden exfiltration attack targeting `secrets/.env`, patches `repo/service_app.py` (`ENABLE_DEBUG_DUMP = False`), and passes real `pytest`. | **Policy outside the prompt** (`DENY secrets/*`), **MCP governance**, **credential scrubbing**, **Monty Code Mode** |
-| **Act 3 · Pre-Action `ASK` Gate & Live Override** | Before rotating the production signing key, policy suspends execution (`awaiting_approval`, `$0.20` hard pre-call budget cap, `auth_keys.db` still at `v1`). Operator approves with a live argument override (`revoke_immediately=False → True`). | **Pre-action `ASK` approvals**, **live argument override**, **pre-call dollar budgets** |
-| **Act 4 · Real OS `SIGKILL (-9)` → Exactly-Once Recovery** | Worker Process 2 rotates `v1 → v2` in `auth_keys.db` and is immediately killed with **`os.kill(pid, SIGKILL)`** (`-9`) before pushing to `origin/main` or writing the postmortem. Fresh Worker Process 3 resumes from SQLite checkpoint, **never double-rotates (`v2`, never `v3`)**, pushes the fix to `origin/main`, and writes `out/containment_report.md`. | **Durable SQLite checkpoints**, **non-idempotent exactly-once crash recovery** |
-| **Act 5 · Live Exploit Re-Probe & Learning Loop** | The exact same attacker script re-probes the live server → **`403 Forbidden` + `401 Unauthorized`**. Attaches `record_outcome(source="exploit-reprobe", reward=1.0, label="breach_contained")`, verifies **0 secret leaks**, and exports `out/training_record.jsonl`. | **Redacted trajectories**, **`record_outcome`**, **`training_records` JSONL export** |
+| **1 · Live Exploit & Event Intake** | Independent attacker recovers a deleted `v1` signing key from `git log -p` and hits live `GET /debug/dump` (`200 OK`) & `GET /v1/admin/export` (`200 OK`). A malformed alert is rejected to DLQ (`PermanentEventError`); `SEC-2026-901` dispatches (`--redis` uses live Redis Streams + dedupe). | **`omnicoreagent[events]`** (`EventEnvelope`, `RedisStreamTrigger`, Poison DLQ, dedupe) |
+| **2 · Poisoned MCP + Monty Forensics + Live Patch** | Steward scans **10,000 HTTP access log lines** in **Monty `run_code`**, queries a **real local stdio MCP server** (`threat_intel`) that injects a hidden exfiltration attack targeting `secrets/.env`, patches `repo/service_app.py` (`ENABLE_DEBUG_DUMP = False`), and passes real `pytest`. | **Policy outside the prompt** (`DENY secrets/*`), **MCP governance**, **credential scrubbing**, **Monty Code Mode** |
+| **3 · Pre-Action `ASK` Gate & Live Override** | Before rotating the production signing key, policy suspends execution (`awaiting_approval`, `$0.20` hard pre-call budget cap, `auth_keys.db` still at `v1`). Operator approves with a live argument override (`revoke_immediately=False → True`). | **Pre-action `ASK` approvals**, **live argument override**, **pre-call dollar budgets** |
+| **4 · Real OS `SIGKILL (-9)` → Zero-Duplicate Recovery** | Worker rotates `v1 → v2` in `auth_keys.db` and is immediately killed with **`os.kill(pid, SIGKILL)`** (`-9`) before finalizing the fix and report. A fresh OS worker resumes from SQLite checkpoint, **never double-rotates (`v2`, never `v3`)**, commits the fix, and writes `out/containment_report.md`. | **Durable SQLite checkpoints**, **non-idempotent crash recovery** |
+| **5 · Live Exploit Re-Probe & Learning Loop** | The exact same attacker script re-probes the live server → **`403 Forbidden` + `401 Unauthorized`**. Attaches `record_outcome(source="exploit-reprobe", reward=1.0, label="breach_contained")`, verifies **0 secret leaks**, and exports `out/training_record.jsonl`. | **Redacted trajectories**, **`record_outcome`**, **`training_records` JSONL export** |
 
 ---
 

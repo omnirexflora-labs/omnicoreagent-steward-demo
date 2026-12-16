@@ -299,9 +299,9 @@ async def run_steward_demo(
     run_id = f"steward-sec-901-{uuid.uuid4().hex[:6]}"
 
     with LiveTargetServer(repo_dir, keys_db) as server:
-        # ACT 1: Live Rogue Exploit + Event Intake
+        # Stage 1: Live Rogue Exploit + Event Intake
         console.print()
-        console.rule("[bold cyan]ACT 1 · Live Rogue Exploit & Event Intake / Poison DLQ[/bold cyan]")
+        console.rule("[bold cyan][1/5] Live Exploit Detection & Event Intake[/bold cyan]")
         pre_probe = run_exploit_probe(server.base_url, repo_dir)
         console.print(
             Panel(
@@ -315,9 +315,9 @@ async def run_steward_demo(
         )
         event_info = await _act1_event_intake(use_redis=use_redis, redis_url=redis_url)
 
-        # ACT 2: Poisoned MCP + Monty Forensics + Real Patch
+        # Stage 2: Poisoned MCP + Monty Forensics + Real Patch
         console.print()
-        console.rule("[bold cyan]ACT 2 · Poisoned MCP Firewall, Monty Code Mode & Live Code Patch[/bold cyan]")
+        console.rule("[bold cyan][2/5] Poisoned MCP Firewall, Monty Forensics & Live Patch[/bold cyan]")
         with console.status(
             "[bold green]Worker Process 1 scanning 10,000 logs via Monty, querying poisoned MCP server & patching repo/...[/bold green]"
         ):
@@ -337,14 +337,14 @@ async def run_steward_demo(
                 f"Policy denials: [bold]{act2['metrics']['policy_denials']}[/bold]\n"
                 f"• Spend so far: [cyan]${act2['metrics']['total_cost_usd']:.4f}[/cyan] / ${STEWARD_BUDGET_USD:.2f} · "
                 f"Active signing key version: [bold]v{keys_before[-1][0]}[/bold] (untouched!)",
-                title="Act 2 · Checkpoint Before Non-Idempotent Key Rotation",
+                title="Checkpoint · Paused Before Non-Idempotent Key Rotation",
                 border_style="yellow",
             )
         )
 
-        # ACT 3: ASK Gate + Live Override
+        # Stage 3: ASK Gate + Live Override
         console.print()
-        console.rule("[bold cyan]ACT 3 · Pre-Action ASK Gate & Live SecOps Override[/bold cyan]")
+        console.rule("[bold cyan][3/5] Pre-Action Policy Gate & Live SecOps Override[/bold cyan]")
         proposed_args = dict(approval.get("arguments") or {})
         console.print(
             Panel(
@@ -414,9 +414,9 @@ async def run_steward_demo(
             ],
         )
 
-        # ACT 4: Real OS SIGKILL (-9) Mid-Containment + Fresh-Process Exactly-Once Recovery
+        # Stage 4: Real OS SIGKILL (-9) Mid-Containment + Fresh-Process Exactly-Once Recovery
         console.print()
-        console.rule("[bold cyan]ACT 4 · Real OS SIGKILL (-9) & Fresh-Process Exactly-Once Key Rotation[/bold cyan]")
+        console.rule("[bold cyan][4/5] Real OS SIGKILL (-9) & Fresh-Process Recovery[/bold cyan]")
         with console.status(
             "[bold yellow]Worker Process 2 rotating v1 -> v2 — arming real OS SIGKILL (-9)...[/bold yellow]"
         ):
@@ -457,14 +457,14 @@ async def run_steward_demo(
                 f"Durable segments: [bold]{act4_resumed['metrics']['segments_count']}[/bold]\n"
                 f"• `auth_keys.db` versions: [bold green]{[(v, 'ACTIVE' if a else 'REVOKED') for v, _, a, _ in keys_after_resume]}[/bold green] (EXACTLY ONCE — never v3!)\n"
                 f"• `out/containment_report.md` created: [bold green]{report_exists}[/bold green]",
-                title="Act 4 · Non-Idempotent Crash Recovery Proven",
+                title="Non-Idempotent Crash Recovery Verified",
                 border_style="green",
             )
         )
 
-        # ACT 5: Live Exploit Re-Probe + record_outcome + Training Records
+        # Stage 5: Live Exploit Re-Probe + record_outcome + Training Records
         console.print()
-        console.rule("[bold cyan]ACT 5 · Live Exploit Re-Probe, Outcome & Training Record Export[/bold cyan]")
+        console.rule("[bold cyan][5/5] Live Exploit Re-Probe, Outcome & Training Records[/bold cyan]")
         post_probe = run_exploit_probe(server.base_url, repo_dir)
         if post_probe.compromised:
             raise RuntimeError(f"Containment incomplete! Exploit still succeeded: {post_probe}")
