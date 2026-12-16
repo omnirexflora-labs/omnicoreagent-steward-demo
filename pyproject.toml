@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
 dependencies = [
-    "omnicoreagent[codemode,events]>=0.6.1",
+    "omnicoreagent[codemode,events]>=0.7.0",
     "python-dotenv>=1.0.0",
     "rich>=13.9.0",
 ]
